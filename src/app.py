@@ -1,7 +1,13 @@
-import json
 from pathlib import Path
 
 import streamlit as st
+
+from src.chatbot import (
+    get_answer,
+    get_main_questions,
+    get_subquestions,
+    load_questions,
+)
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "questions.json"
 
@@ -29,10 +35,9 @@ def main() -> None:
     st.title("🤖 MenuBot")
     st.caption("IT Helpdesk Assistant")
 
-    # Temporary fixture loading until backend integration.
+    # Load and validate questions through the backend.
     try:
-        with DATA_PATH.open(encoding="utf-8") as file:
-            questions = json.load(file)
+        questions = load_questions(DATA_PATH)
     except (OSError, ValueError):
         st.error("Unable to load the support questions.")
         return
@@ -51,19 +56,19 @@ def main() -> None:
     with st.chat_message("assistant"):
         st.write("Hello! Welcome to IT Support. How can I help you today?")
 
-    # Find the selected category.
+    # Retrieve the main menu from the backend.
+    main_options = get_main_questions(questions)
+
     selected_main = next(
-        (
-            question
-            for question in questions
-            if question["id"] == st.session_state.main_id
-        ),
+        (option for option in main_options if option["id"] == st.session_state.main_id),
         None,
     )
 
     # Screen 1: Main menu.
     if selected_main is None:
-        for question in questions:
+        select_main(None)
+
+        for question in main_options:
             st.button(
                 question["question"],
                 key=f"main_{question['id']}",
@@ -76,22 +81,29 @@ def main() -> None:
     with st.chat_message("user"):
         st.write(selected_main["question"])
 
-    # Find the selected subquestion.
+    # Retrieve subquestions from the backend.
+    try:
+        sub_options = get_subquestions(
+            questions,
+            selected_main["id"],
+        )
+    except KeyError:
+        st.error("The selected category is no longer available.")
+        return
+
     selected_sub = next(
-        (
-            question
-            for question in selected_main["subquestions"]
-            if question["id"] == st.session_state.sub_id
-        ),
+        (option for option in sub_options if option["id"] == st.session_state.sub_id),
         None,
     )
 
     # Screen 2: Subquestion menu.
     if selected_sub is None:
+        select_sub(None)
+
         with st.chat_message("assistant"):
             st.write("Please select an option.")
 
-        for question in selected_main["subquestions"]:
+        for question in sub_options:
             st.button(
                 question["question"],
                 key=f"sub_{question['id']}",
@@ -108,12 +120,23 @@ def main() -> None:
         )
         return
 
+    # Retrieve the predefined answer from the backend.
+    try:
+        answer = get_answer(
+            questions,
+            selected_main["id"],
+            selected_sub["id"],
+        )
+    except KeyError:
+        st.error("The selected answer is no longer available.")
+        return
+
     # Screen 3: Display the predefined answer.
     with st.chat_message("user"):
         st.write(selected_sub["question"])
 
     with st.chat_message("assistant"):
-        st.write(selected_sub["answer"])
+        st.write(answer)
 
     st.button(
         "← Back",
