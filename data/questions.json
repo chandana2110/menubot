@@ -1,1 +1,98 @@
-[]
+
+[
+  {
+    "id": "account",
+    "question": "Account Support",
+    "subquestions": [
+      {
+        "id": "reset_password",
+        "question": "Reset password",
+        "answer": "Open your organization's password reset portal and follow the verification instructions."
+      },
+      {
+        "id": "unlock_account",
+        "question": "Unlock account",
+        "answer": "Contact your IT helpdesk to verify your identity and unlock your account."
+      },
+      {
+        "id": "change_password",
+        "question": "Change password",
+        "answer": "Open your account security settings and select Change Password."
+      }
+    ]
+  },
+  {
+    "id": "software",
+    "question": "Software Support",
+    "subquestions": [
+      {
+        "id": "install_software",
+        "question": "Install software",
+        "answer": "Request approved software through your organization's software catalog."
+      },
+      {
+        "id": "update_software",
+        "question": "Update software",
+        "answer": "Check the application's update settings."
+      },
+      {
+        "id": "report_software_issue",
+        "question": "Report an issue",
+        "answer": "Submit a support request with a description of the issue."
+      }
+    ]
+  },
+  {
+    "id": "network",
+    "question": "Network Support",
+    "subquestions": [
+      {
+        "id": "connect_wifi",
+        "question": "Connect to Wi-Fi",
+        "answer": "Select your authorized wireless network and follow the sign-in instructions."
+      },
+      {
+        "id": "connect_vpn",
+        "question": "Connect to VPN",
+        "answer": "Open your organization's approved VPN client and sign in."
+      },
+      {
+        "id": "troubleshoot_connectivity",
+        "question": "Troubleshoot connectivity",
+        "answer": "Check your network connection and contact support if the issue continues."
+      }
+    ]
+  },
+  {
+    "id": "hardware",
+    "question": "Hardware Support",
+    "subquestions": [
+      {
+        "id": "report_device_issue",
+        "question": "Report a device issue",
+        "answer": "Submit a support request with your device details."
+      },
+      {
+        "id": "request_equipment",
+        "question": "Request equipment",
+        "answer": "Contact your IT equipment coordinator."
+      }
+    ]
+  },
+  {
+    "id": "contact",
+    "question": "Contact Support",
+    "subquestions": [
+      {
+        "id": "contact_helpdesk",
+        "question": "Contact helpdesk",
+        "answer": "Use your organization's official IT support portal."
+      },
+      {
+        "id": "support_hours",
+        "question": "Support hours",
+        "answer": "Check the IT support portal for current operating hours."
+      }
+    ]
+  }
+]
