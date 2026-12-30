@@ -41,6 +41,13 @@ def main() -> None:
     st.session_state.setdefault("main_id", None)
     st.session_state.setdefault("sub_id", None)
 
+    st.button(
+        "🔄 Reset conversation",
+        key="reset_conversation",
+        on_click=select_main,
+        args=(None,),
+    )
+
     with st.chat_message("assistant"):
         st.write("Hello! Welcome to IT Support. How can I help you today?")
 
